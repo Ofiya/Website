@@ -58,6 +58,10 @@ const server = http.createServer((req, res) => {
     const parsedUrl = url.parse(req.url);
     let pathname = parsedUrl.pathname;
     
+    if (pathname === '/events/agbara-nla' || pathname === '/events/agbara-nla/') {
+        pathname = '/events.html';
+    }
+
     // Default to index.html for root
     if (pathname === '/') {
         pathname = '/index.html';
