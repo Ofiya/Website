@@ -6,8 +6,8 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Sacred Events - CCC Redemption Parish Winnipeg | cccredemptionwpg.org</title>
-    <meta name="description" content="Join us for worship, fellowship, and community events at Celestial Church of Christ Redemption Parish Winnipeg.">
+    <title>Movie Night &amp; Sacred Events - CCC Redemption Parish Winnipeg</title>
+    <meta name="description" content="Join us Sunday, December 13, 2026 at 2 PM CT for a private screening of Agbára Nlá: The Return at C.C.C. Redemption Parish in Winnipeg. Registration required.">
     <link rel="canonical" href="https://cccredemptionwpg.org/events.html">
     <link rel="stylesheet" href="css/main.css?v=20260725">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -226,20 +226,30 @@
             text-shadow: 0 8px 25px rgba(0, 0, 0, 0.7), 0 3px 6px rgba(0, 0, 0, 0.4);
         }
         
-        /* Events Video Background */
-        .events-video-bg {
+        .events-hero-slideshow {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            background: #160c09;
+        }
+
+        .events-hero-slide {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            z-index: 0;
-            transition: opacity 0.5s ease-in-out;
-        }
-        
-        .events-video-bg.hidden {
+            object-fit: contain;
             opacity: 0;
-            pointer-events: none;
+            transition: opacity 0.2s ease-in-out;
+        }
+
+        .events-hero-slide--video {
+            object-fit: cover;
+        }
+
+        .events-hero-slide.is-active {
+            opacity: 1;
         }
         
         .events-hero::after {
@@ -249,6 +259,49 @@
             background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35));
             z-index: 1;
             pointer-events: none;
+        }
+
+        .events-hero-content {
+            max-width: 720px;
+            padding: 1.25rem 1.5rem;
+            border-left: 3px solid var(--goldenrod-light);
+            border-radius: 0 16px 16px 0;
+            background: rgba(22, 12, 9, 0.72);
+            backdrop-filter: blur(8px);
+        }
+
+        .events-hero-toggle {
+            position: absolute;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            z-index: 3;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 44px;
+            padding: 0.65rem 1rem;
+            border: 1px solid rgba(255, 248, 232, 0.65);
+            border-radius: 999px;
+            background: rgba(22, 12, 9, 0.78);
+            color: #fff8e8;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .events-hero-toggle:hover,
+        .events-hero-toggle:focus-visible {
+            background: #28140e;
+            outline: 2px solid #e8c14a;
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 640px) {
+            .events-hero-toggle {
+                right: 1rem;
+                bottom: 1rem;
+                min-height: 40px;
+                padding: 0.55rem 0.85rem;
+            }
         }
 
         /* Regular Events */
@@ -343,17 +396,156 @@
             gap: 0.75rem;
         }
 
-        /* Upcoming Events */
-        .upcoming-events-section {
-            background: rgba(255, 255, 240, 0.9);
-            backdrop-filter: blur(20px);
+        .movie-night-section {
+            max-width: 1280px;
+            margin: 3rem auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .movie-night-feature {
+            max-width: 760px;
+            margin: 0 auto;
+            overflow: hidden;
+            border: 1px solid rgba(218, 165, 32, 0.45);
             border-radius: 24px;
-            padding: 5rem 4rem;
-            margin: 4rem auto;
-            max-width: 1200px;
-            border: 1px solid rgba(139, 125, 107, 0.2);
+            background: linear-gradient(135deg, #28140e, #100c0b 78%);
+            box-shadow: 0 20px 48px rgba(44, 24, 16, 0.2);
+        }
+
+        .movie-night-trailer {
+            max-width: 960px;
+            margin: 0 auto 2rem;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            border: 1px solid rgba(218, 165, 32, 0.45);
+            border-radius: 20px;
+            background: #100c0b;
+            box-shadow: 0 20px 48px rgba(44, 24, 16, 0.2);
+        }
+
+        .movie-night-trailer iframe,
+        .movie-night-trailer video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .movie-night-trailer [hidden] {
+            display: none;
+        }
+
+        .movie-night-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            padding: clamp(1.75rem, 3vw, 2.5rem);
+            color: #fff8e8;
+            text-align: left;
+        }
+
+        .movie-night-eyebrow {
+            margin-bottom: 0.5rem;
+            color: #e8c14a;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .movie-night-content h2 {
+            margin: 0 0 0.75rem;
+            color: #f3d783;
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.75rem, 2.4vw, 2.1rem);
+            line-height: 1.15;
+        }
+
+        .movie-night-intro {
+            margin: 0 0 1rem;
+            color: rgba(255, 248, 232, 0.86);
+            font-size: 0.94rem;
+        }
+
+        .movie-night-details {
+            display: grid;
+            gap: 0.55rem;
+            width: 100%;
+            margin: 0 0 1rem;
+        }
+
+        .movie-night-details p {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin: 0;
+            color: #fff8e8;
+        }
+
+        .movie-night-details i {
+            width: 1.1rem;
+            margin-top: 0.25rem;
+            color: #e8c14a;
             text-align: center;
-            box-shadow: 0 20px 40px rgba(139, 125, 107, 0.08);
+        }
+
+        .movie-night-registration {
+            margin: 0 0 1rem;
+            color: #f3d783;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+        }
+
+        .movie-night-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            min-height: 44px;
+            padding: 0.7rem 1.2rem;
+            border: 1px solid #e8c14a;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #e8c14a, #b8860b);
+            color: #20120b;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .movie-night-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(218, 165, 32, 0.3);
+        }
+
+        .movie-night-cta:focus-visible {
+            outline: 3px solid #fff8e8;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 900px) {
+            .movie-night-trailer {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .movie-night-section {
+                margin: 2rem auto;
+                padding: 0 1rem;
+            }
+
+            .movie-night-trailer {
+                border-radius: 14px;
+            }
+
+            .movie-night-content {
+                padding: 1.75rem 1.5rem 2rem;
+            }
+
+            .movie-night-content h2 {
+                font-size: 2rem;
+            }
         }
 
         .events-list-enhanced {
@@ -430,307 +622,6 @@
 
         .event-details-enhanced p i {
             color: var(--sage-green);
-        }
-
-        /* 9th Adult Harvest Feature */
-        .harvest-feature {
-            background: linear-gradient(135deg, rgba(138, 154, 91, 0.10), rgba(218, 165, 32, 0.08));
-            border: 1px solid rgba(139, 125, 107, 0.25);
-            border-radius: 20px;
-            padding: 2.5rem;
-            margin-bottom: 2.5rem;
-            box-shadow: var(--shadow-medium);
-            text-align: left;
-        }
-        .harvest-feature-header {
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-            margin-bottom: 1.25rem;
-        }
-        .harvest-badge {
-            background: var(--sage-gradient);
-            color: var(--ivory-main);
-            font-family: 'Cinzel', serif;
-            font-size: 1.9rem;
-            font-weight: 700;
-            width: 86px;
-            height: 86px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex: 0 0 auto;
-            box-shadow: var(--shadow-glow);
-        }
-        .harvest-feature-header h3 {
-            font-family: 'Cinzel', serif;
-            font-size: 1.8rem;
-            color: var(--text-illuminated);
-            margin: 0 0 0.35rem;
-        }
-        .harvest-theme {
-            color: var(--goldenrod-dark);
-            font-size: 1.1rem;
-            margin: 0.25rem 0;
-        }
-        .harvest-meta {
-            color: var(--text-muted);
-            margin: 0.2rem 0;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .harvest-meta i { color: var(--sage-green); }
-        .harvest-subtitle {
-            font-family: 'Cinzel', serif;
-            color: var(--text-illuminated);
-            text-align: center;
-            margin: 1.5rem 0 1rem;
-            font-size: 1.3rem;
-        }
-        .harvest-schedule {
-            width: 100%;
-            border-collapse: collapse;
-            background: rgba(255, 255, 240, 0.7);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: var(--shadow-soft);
-        }
-        .harvest-schedule th {
-            background: var(--sage-gradient);
-            color: var(--ivory-main);
-            padding: 0.9rem 1rem;
-            text-align: left;
-            font-family: 'Cinzel', serif;
-            letter-spacing: 1px;
-            font-size: 0.9rem;
-        }
-        .harvest-schedule td {
-            padding: 0.85rem 1rem;
-            border-bottom: 1px solid rgba(139, 125, 107, 0.15);
-            color: var(--text-muted);
-            vertical-align: top;
-        }
-        .harvest-schedule tbody tr:last-child td { border-bottom: none; }
-        .harvest-schedule td .activity-note {
-            display: block;
-            font-size: 0.85rem;
-            color: var(--text-light);
-            margin-top: 0.2rem;
-        }
-        .harvest-schedule td:last-child {
-            white-space: nowrap;
-            font-weight: 600;
-            color: var(--text-illuminated);
-        }
-        .harvest-dignitaries {
-            margin-top: 1.75rem;
-            padding-top: 1.25rem;
-            border-top: 1px solid rgba(139, 125, 107, 0.18);
-            text-align: center;
-            color: var(--text-muted);
-        }
-        .harvest-dignitaries p { margin: 0.35rem 0; }
-        .harvest-dignitaries .name { font-family: 'Cinzel', serif; color: var(--text-illuminated); font-weight: 600; }
-        .harvest-dignitaries .role { display: block; font-size: 0.8rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 0.15rem; }
-        .harvest-dignitaries .founder .name { font-size: 1.35rem; color: var(--goldenrod-dark); }
-        .harvest-flyer {
-            display: block;
-            max-width: 360px;
-            width: 100%;
-            margin: 1.75rem auto 0;
-            border-radius: 16px;
-            box-shadow: var(--shadow-medium);
-        }
-        
-        /* Featured Harvest Events Styles */
-        .featured-harvest-events {
-            margin: 3rem 0;
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-        
-        .harvest-event-detail-card {
-            background: linear-gradient(135deg, var(--ivory-light), var(--ivory-main));
-            border-radius: 20px;
-            padding: 2.5rem;
-            box-shadow: var(--shadow-medium);
-            border: 2px solid rgba(218, 165, 32, 0.2);
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-        
-        .harvest-event-detail-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-strong);
-            border-color: var(--goldenrod);
-        }
-        
-        .harvest-event-detail-card.highlight-event {
-            border: 3px solid var(--goldenrod);
-            background: linear-gradient(135deg, rgba(218, 165, 32, 0.05), var(--ivory-main));
-        }
-        
-        .harvest-event-detail-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(218, 165, 32, 0.1), transparent);
-            border-radius: 50%;
-            transform: translate(30%, -30%);
-        }
-        
-        .event-badge {
-            background: var(--gold-gradient);
-            color: white;
-            font-weight: 700;
-            font-size: 0.9rem;
-            padding: 0.6rem 1.2rem;
-            border-radius: 50px;
-            display: inline-block;
-            margin-bottom: 1.5rem;
-            letter-spacing: 1px;
-            box-shadow: var(--shadow-glow);
-            font-family: 'Cinzel', serif;
-        }
-        
-        .event-detail-content {
-            position: relative;
-            z-index: 1;
-        }
-        
-        .event-detail-title {
-            font-family: 'Cinzel', serif;
-            font-size: 2rem;
-            color: var(--text-illuminated);
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-        
-        .event-detail-subtitle {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
-            color: var(--goldenrod-dark);
-            margin-bottom: 1.5rem;
-            font-style: italic;
-            font-weight: 500;
-        }
-        
-        .event-scripture {
-            background: rgba(138, 154, 91, 0.1);
-            border-left: 4px solid var(--sage-green);
-            padding: 1rem 1.5rem;
-            margin-bottom: 1.5rem;
-            border-radius: 8px;
-        }
-        
-        .event-scripture p {
-            margin: 0;
-            color: var(--sage-green-dark);
-            font-style: italic;
-            font-size: 1.1rem;
-        }
-        
-        .event-detail-info {
-            background: rgba(255, 255, 255, 0.5);
-            padding: 1.5rem;
-            border-radius: 12px;
-            margin-bottom: 1.5rem;
-        }
-        
-        .event-detail-info p {
-            margin: 0.7rem 0;
-            color: var(--text-ivory);
-            font-size: 1rem;
-        }
-        
-        .event-detail-info i {
-            color: var(--goldenrod);
-            margin-right: 0.7rem;
-            width: 20px;
-        }
-        
-        .event-speakers, .event-artists {
-            margin-top: 1.5rem;
-        }
-        
-        .event-speakers p strong, .event-artists p strong {
-            font-family: 'Cinzel', serif;
-            color: var(--text-illuminated);
-            font-size: 1.1rem;
-            display: block;
-            margin-bottom: 0.8rem;
-        }
-        
-        .event-speakers ul, .event-artists ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        
-        .event-speakers li, .event-artists li {
-            padding: 0.6rem 0;
-            color: var(--text-muted);
-            font-size: 1rem;
-            border-bottom: 1px solid rgba(139, 125, 107, 0.1);
-        }
-        
-        .event-speakers li:last-child, .event-artists li:last-child {
-            border-bottom: none;
-        }
-        
-        .event-artists li i {
-            color: var(--goldenrod);
-            margin-right: 0.8rem;
-            width: 20px;
-        }
-        
-        .event-social {
-            margin-top: 1.5rem;
-            padding-top: 1.5rem;
-            border-top: 2px dashed rgba(218, 165, 32, 0.3);
-        }
-        
-        .event-social p {
-            color: var(--text-muted);
-            font-size: 1rem;
-            margin: 0;
-        }
-        
-        .event-social i {
-            color: var(--goldenrod);
-            margin-right: 0.5rem;
-        }
-        
-        @media (max-width: 640px) {
-            .harvest-event-detail-card {
-                padding: 1.5rem;
-            }
-            
-            .event-detail-title {
-                font-size: 1.5rem;
-            }
-            
-            .event-detail-subtitle {
-                font-size: 1.1rem;
-            }
-            
-            .event-badge {
-                font-size: 0.8rem;
-                padding: 0.5rem 1rem;
-            }
-        }
-        
-        @media (max-width: 640px) {
-            .harvest-feature { padding: 1.5rem; }
-            .harvest-feature-header { flex-direction: column; text-align: center; }
-            .harvest-schedule th, .harvest-schedule td { padding: 0.6rem; font-size: 0.85rem; }
         }
 
         /* Monthly Event Highlight */
@@ -1004,7 +895,6 @@
             }
             
             .regular-events-section,
-            .upcoming-events-section,
             .event-signup-section {
                 padding: 3rem 2rem;
                 margin: 2rem auto;
@@ -1156,147 +1046,55 @@
 
     <!-- Events Hero -->
     <header class="events-hero">
-        <!-- Video Background Overlay -->
-        <video id="eventsVideo1" class="events-video-bg" autoplay muted playsinline preload="metadata">
-            <source src="public/videos/praisegalore2025.mp4" type="video/mp4">
-        </video>
-        <video id="eventsVideo2" class="events-video-bg hidden" muted playsinline preload="none">
-            <source src="public/videos/harmony2.mp4" type="video/mp4">
-        </video>
-        <video id="eventsVideo3" class="events-video-bg hidden" muted playsinline preload="none">
-            <source src="public/videos/praise2.mp4" type="video/mp4">
-        </video>
-        
-        <div class="events-hero-content floating">
-            <h2 class="hero-subtitle">Our Events &</h2>
-            <h1 class="hero-title">Services</h1>
+        <div class="events-hero-slideshow" aria-hidden="true">
+            <video class="events-hero-slide events-hero-slide--video is-active" muted playsinline preload="metadata" poster="public/images/events/agbara-nla-wide.jpg">
+                <source src="public/videos/agbara-nla.mp4" type="video/mp4">
+            </video>
+            <img class="events-hero-slide" src="public/images/events/agbara-nla-portrait.jpg" alt="" loading="eager">
+            <img class="events-hero-slide" src="public/images/events/agbara-nla-wide.jpg" alt="" loading="eager">
+            <img class="events-hero-slide" src="public/images/events/agbara-nla-portrait-alt.jpg" alt="" loading="eager">
+            <img class="events-hero-slide" src="public/images/events/agbara-nla-wide-alt1.jpg" alt="" loading="eager">
+            <img class="events-hero-slide" src="public/images/events/agbara-nla-wide-alt2.jpg" alt="" loading="eager">
         </div>
+        <div class="events-hero-content floating">
+            <h2 class="hero-subtitle">Private Screening · December 13, 2026</h2>
+            <h1 class="hero-title">Agbára Nlá:<br>The Return</h1>
+        </div>
+        <button class="events-hero-toggle" type="button" aria-label="Pause slideshow" aria-pressed="false">
+            <i class="fas fa-pause" aria-hidden="true"></i><span>Pause</span>
+        </button>
     </header>
 
-    <!-- Upcoming Special Events -->
-    <section class="upcoming-events-section">
-        <div class="container">
-            <div class="regular-events-content">
-                <h2 class="celestial-title">Upcoming Celestial Events</h2>
-                <p class="celestial-subtitle">
-                    Join us for these special gatherings and celebrations
-                </p>
-            
-            <div class="events-list-enhanced">
-                <div class="harvest-feature">
-                    <div class="harvest-feature-header">
-                        <span class="harvest-badge">9<sup>th</sup></span>
-                        <div>
-                            <h3>Adult Harvest &amp; Thanksgiving Service</h3>
-                            <p class="harvest-theme"><strong>Theme:</strong> <em>&ldquo;The Light that Shines in the Darkness&rdquo;</em> &mdash; John 1:5</p>
-                            <p class="harvest-meta"><i class="fas fa-calendar-alt"></i> August 10 &ndash; 16, 2026</p>
-                            <p class="harvest-meta"><i class="fas fa-map-marker-alt"></i> Venue: Church Auditorium &middot; 787 Toronto Street, Winnipeg, MB</p>
-                        </div>
-                    </div>
-
-                    <h4 class="harvest-subtitle">Program of Events</h4>
-                    <table class="harvest-schedule">
-                        <thead>
-                            <tr><th>Date</th><th>Activity</th><th>Time</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>Mon, Aug 10</td><td>Women's Ministry Symposium<span class="activity-note">Living a Life of Purpose: Church, Motherhood &amp; Career</span></td><td>7:00 PM (CT)</td></tr>
-                            <tr><td>Tue, Aug 11</td><td>Lecture: The Revelation of Christ in C.C.C. Hymns<span class="activity-note">A Scriptural Exposition</span></td><td>7:00 PM (CT)</td></tr>
-                            <tr><td>Wed, Aug 12</td><td>Seekers Service</td><td>9:00 AM (CT)</td></tr>
-                            <tr><td>Wed, Aug 12</td><td>Mercy Day Service</td><td>6:00 PM (CT)</td></tr>
-                            <tr><td>Thu, Aug 13</td><td>Prayer, Spiritual Consultation &amp; Guidance</td><td>12 Noon (CT)</td></tr>
-                            <tr><td>Thu, Aug 13</td><td>Revival</td><td>6:00 PM (CT)</td></tr>
-                            <tr><td>Fri, Aug 14</td><td>Praise Galore 2.0</td><td>8:00 PM (CT)</td></tr>
-                            <tr><td>Sat, Aug 15</td><td>Community Outreach</td><td>8:00 AM (CT)</td></tr>
-                            <tr><td>Sun, Aug 16</td><td>Thanksgiving Service</td><td>10:00 AM (CT)</td></tr>
-                        </tbody>
-                    </table>
-
-                    <div class="harvest-dignitaries">
-                        <p><span class="name">Rev. E.M.F. Oshoffa</span><span class="role">Pastor, CCC Worldwide</span></p>
-                        <p class="founder"><span class="name">Rev. S.B.J. Oshoffa</span><span class="role">CCC Founder W/W (1909&ndash;1985)</span></p>
-                    </div>
-
-                    <img class="harvest-flyer" src="public/images/events/harvest-flyer.jpg" alt="9th Adult Harvest &amp; Thanksgiving Service flyer" onerror="this.style.display='none'">
-                </div>
-
-                <!-- Featured Harvest Events with Details -->
-                <div class="featured-harvest-events">
-                    <!-- Women's Ministry Symposium -->
-                    <div class="harvest-event-detail-card">
-                        <div class="event-badge">AUG 10</div>
-                        <div class="event-detail-content">
-                            <h3 class="event-detail-title">Women's Ministry Symposium</h3>
-                            <h4 class="event-detail-subtitle">Living a Life of Purpose: Church, Motherhood & Career</h4>
-                            <div class="event-detail-info">
-                                <p><i class="fas fa-calendar-alt"></i> Monday, August 10, 2026</p>
-                                <p><i class="fas fa-clock"></i> 7:00 PM (CT) / 1:00 AM Tuesday, Aug 11 (W.A.T)</p>
-                                <p><i class="fas fa-map-marker-alt"></i> Church Auditorium & Zoom</p>
-                                <p><i class="fas fa-video"></i> Meeting ID: 87935253853 | Passcode: cccrpwpg</p>
-                            </div>
-                            <div class="event-speakers">
-                                <p><strong>Speakers:</strong></p>
-                                <ul>
-                                    <li>Sis. Olutosin Akinola</li>
-                                    <li>L/S/E/Sis Olatomi Famuyiwa</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Lecture Event -->
-                    <div class="harvest-event-detail-card">
-                        <div class="event-badge">AUG 11</div>
-                        <div class="event-detail-content">
-                            <h3 class="event-detail-title">Lecture</h3>
-                            <h4 class="event-detail-subtitle">The Revelation of Christ in C.C.C. Hymns: A Scriptural Exposition</h4>
-                            <div class="event-detail-info">
-                                <p><i class="fas fa-calendar-alt"></i> Tuesday, August 11, 2026</p>
-                                <p><i class="fas fa-clock"></i> 7:00 PM (CT) / 1:00 AM Wednesday, Aug 12 (W.A.T)</p>
-                                <p><i class="fas fa-video"></i> Zoom Only</p>
-                                <p><i class="fas fa-key"></i> Meeting ID: 34041277629 | Password: cccrpwpg</p>
-                            </div>
-                            <div class="event-speakers">
-                                <p><strong>Speaker:</strong> Ven. Sup. Evang. Yemi Adesiyan</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Praise Galore 2.0 -->
-                    <div class="harvest-event-detail-card highlight-event">
-                        <div class="event-badge">AUG 14</div>
-                        <div class="event-detail-content">
-                            <h3 class="event-detail-title">Praise Galore 2.0</h3>
-                            <h4 class="event-detail-subtitle">An Evening of Extraordinary Praise and Dance!</h4>
-                            <div class="event-scripture">
-                                <p><em>"Praise him with the timbrel and dance..." - Psalm 30:11</em></p>
-                            </div>
-                            <div class="event-detail-info">
-                                <p><i class="fas fa-calendar-alt"></i> Friday, August 14, 2026</p>
-                                <p><i class="fas fa-clock"></i> 8:00 PM (CT)</p>
-                                <p><i class="fas fa-map-marker-alt"></i> FSG Winnipeg Event Hall</p>
-                                <p><i class="fas fa-location-arrow"></i> 49 Euclid Ave, Winnipeg, MB R2W 2N4</p>
-                            </div>
-                            <div class="event-artists">
-                                <p><strong>Guest Artists:</strong></p>
-                                <ul>
-                                    <li><i class="fas fa-music"></i> Moses Harmony (Guest Artiste)</li>
-                                    <li><i class="fas fa-guitar"></i> King Yonder (Guest Artiste)</li>
-                                    <li><i class="fas fa-microphone"></i> Aanu Anita (Guest Artiste)</li>
-                                    <li><i class="fas fa-saxophone"></i> Hemmy Sax (Guest Artiste)</li>
-                                    <li><i class="fas fa-star"></i> Olabisi (Guest Artiste)</li>
-                                    <li><i class="fas fa-cross"></i> True Spirituality Network (Guest Artiste)</li>
-                                </ul>
-                            </div>
-                            <div class="event-social">
-                                <p><i class="fas fa-hashtag"></i> Follow us: @ccredemptionparish</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            </div>
+    <section class="movie-night-section" id="movie-night" aria-labelledby="movie-night-title">
+        <div class="movie-night-trailer">
+            <iframe
+                data-src="https://www.youtube-nocookie.com/embed/1-j92KxUBTk?si=AFNzCdQlg1uxNmhE"
+                title="Agbára Nlá: The Return trailer"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin"
+                hidden
+                allowfullscreen>
+            </iframe>
+            <video class="movie-night-trailer-fallback" controls muted playsinline preload="none">
+                <source src="public/videos/agbara-nla.mp4" type="video/mp4">
+            </video>
         </div>
+        <article class="movie-night-feature">
+            <div class="movie-night-content">
+                <span class="movie-night-eyebrow">Community Movie Night · Private Screening</span>
+                <h2 id="movie-night-title">Agbára Nlá: The Return</h2>
+                <p class="movie-night-intro">Join us for an afternoon of film and fellowship.</p>
+                <div class="movie-night-details">
+                    <p><i class="fas fa-calendar-alt" aria-hidden="true"></i><span>Sunday, December 13, 2026</span></p>
+                    <p><i class="fas fa-clock" aria-hidden="true"></i><span>2:00 PM Central Time</span></p>
+                    <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>Church Auditorium<br>787 Toronto St., Winnipeg, MB R3E 1Z6</span></p>
+                </div>
+                <p class="movie-night-registration"><i class="fas fa-ticket-alt" aria-hidden="true"></i> Registration is required.</p>
+                <a class="movie-night-cta" href="https://www.zeffy.com/en-CA/ticketing/agbara-nla-private-screening" target="_blank" rel="noopener noreferrer">
+                    Register here <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </article>
     </section>
 
     <!-- Event Signup -->
@@ -1353,99 +1151,147 @@
     <script src="js/main.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Events page video rotation - simplified for full clips
-            const video1 = document.getElementById('eventsVideo1'); // Praise Galore
-            const video2 = document.getElementById('eventsVideo2'); // Harmony
-            const video3 = document.getElementById('eventsVideo3'); // Praise
-            
-            if (video1 && video2 && video3) {
-                let currentVideoIndex = 1; // 1, 2, or 3
-                let video2Loaded = false;
-                let video3Loaded = false;
-                
-                // Start first video
-                video1.play().catch(e => console.log('Video1 autoplay prevented:', e));
-                
-                // Preload video2 after a short delay
-                setTimeout(() => {
-                    if (!video2Loaded) {
-                        video2.load();
-                        video2Loaded = true;
-                    }
-                }, 2000);
-                
-                // Function to switch to next video
-                const switchToVideo2 = () => {
-                    if (currentVideoIndex === 2) return;
-                    
-                    video1.pause();
-                    video1.classList.add('hidden');
-                    video3.pause();
-                    video3.classList.add('hidden');
-                    
-                    if (!video2Loaded) {
-                        video2.load();
-                        video2Loaded = true;
-                    }
-                    
-                    video2.classList.remove('hidden');
-                    video2.currentTime = 0;
-                    video2.play().catch(e => console.log('Video2 play error:', e));
-                    currentVideoIndex = 2;
-                    
-                    // Preload video3
-                    if (!video3Loaded) {
-                        setTimeout(() => {
-                            video3.load();
-                            video3Loaded = true;
-                        }, 2000);
+            const trailerContainer = document.querySelector('.movie-night-trailer');
+            const youtubePlayer = document.querySelector('.movie-night-trailer iframe');
+            const localTrailer = document.querySelector('.movie-night-trailer-fallback');
+            if (trailerContainer && youtubePlayer && localTrailer) {
+                // Fall back when the browser cannot decode the AV1 stream selected by YouTube.
+                const av1Codec = 'video/mp4; codecs="av01.0.12M.08"';
+                const supportsAv1 = Boolean(
+                    window.MediaSource?.isTypeSupported?.(av1Codec) ||
+                    localTrailer.canPlayType(av1Codec)
+                );
+                let trailerVisible = false;
+                let youtubeSourceAssigned = false;
+                let youtubePlayerReady = false;
+
+                const sendYoutubeCommand = command => {
+                    if (youtubePlayerReady) {
+                        youtubePlayer.contentWindow?.postMessage(
+                            JSON.stringify({ event: 'command', func: command, args: [] }),
+                            'https://www.youtube-nocookie.com'
+                        );
                     }
                 };
-                
-                const switchToVideo3 = () => {
-                    if (currentVideoIndex === 3) return;
-                    
-                    video1.pause();
-                    video1.classList.add('hidden');
-                    video2.pause();
-                    video2.classList.add('hidden');
-                    
-                    if (!video3Loaded) {
-                        video3.load();
-                        video3Loaded = true;
-                    }
-                    
-                    video3.classList.remove('hidden');
-                    video3.currentTime = 0;
-                    video3.play().catch(e => console.log('Video3 play error:', e));
-                    currentVideoIndex = 3;
-                };
-                
-                const switchToVideo1 = () => {
-                    if (currentVideoIndex === 1) return;
-                    
-                    video2.pause();
-                    video2.classList.add('hidden');
-                    video3.pause();
-                    video3.classList.add('hidden');
-                    
-                    video1.classList.remove('hidden');
-                    video1.currentTime = 0;
-                    video1.play().catch(e => console.log('Video1 play error:', e));
-                    currentVideoIndex = 1;
-                };
-                
-                // Use ended events for smooth transitions
-                video1.addEventListener('ended', () => {
-                    if (currentVideoIndex === 1) switchToVideo2();
+
+                if (supportsAv1) {
+                    youtubePlayer.hidden = false;
+                    localTrailer.hidden = true;
+                } else {
+                    localTrailer.load();
+                }
+
+                youtubePlayer.addEventListener('load', () => {
+                    if (!youtubeSourceAssigned) return;
+                    youtubePlayerReady = true;
+                    sendYoutubeCommand(trailerVisible ? 'playVideo' : 'pauseVideo');
                 });
-                
-                video2.addEventListener('ended', () => {
-                    if (currentVideoIndex === 2) switchToVideo3();
+
+                const trailerVisibilityObserver = new IntersectionObserver(entries => {
+                    const entry = entries[0];
+                    if (!entry) return;
+
+                    trailerVisible = entry.intersectionRatio >= 0.5;
+                    if (!localTrailer.hidden) {
+                        if (trailerVisible) {
+                            localTrailer.play().catch(error => {
+                                if (error.name !== 'AbortError') {
+                                    console.warn('Movie trailer playback failed:', error);
+                                }
+                            });
+                        } else {
+                            localTrailer.pause();
+                        }
+                        return;
+                    }
+
+                    if (trailerVisible && !youtubeSourceAssigned) {
+                        const playerUrl = new URL(youtubePlayer.dataset.src);
+                        playerUrl.searchParams.set('autoplay', '1');
+                        playerUrl.searchParams.set('enablejsapi', '1');
+                        playerUrl.searchParams.set('mute', '1');
+                        playerUrl.searchParams.set('origin', window.location.origin);
+                        playerUrl.searchParams.set('playsinline', '1');
+                        youtubeSourceAssigned = true;
+                        youtubePlayer.src = playerUrl.toString();
+                    } else {
+                        sendYoutubeCommand(trailerVisible ? 'playVideo' : 'pauseVideo');
+                    }
+                }, { threshold: 0.5 });
+
+                trailerVisibilityObserver.observe(trailerContainer);
+            }
+
+            const slides = Array.from(document.querySelectorAll('.events-hero-slide'));
+            const slideshowToggle = document.querySelector('.events-hero-toggle');
+            if (slides.length && slideshowToggle) {
+                const displayDuration = 2800;
+                let activeIndex = slides.findIndex(slide => slide.classList.contains('is-active'));
+                let rotationTimer;
+                let paused = false;
+
+                const stopVideo = slide => {
+                    if (slide instanceof HTMLVideoElement) {
+                        slide.pause();
+                        slide.currentTime = 0;
+                    }
+                };
+
+                const playVideo = slide => {
+                    if (slide instanceof HTMLVideoElement) {
+                        slide.play().catch(error => {
+                            if (error.name !== 'AbortError') {
+                                console.warn('Movie trailer playback failed:', error);
+                            }
+                        });
+                    }
+                };
+
+                const scheduleNext = () => {
+                    window.clearTimeout(rotationTimer);
+                    rotationTimer = window.setTimeout(() => activateSlide(activeIndex + 1), displayDuration);
+                };
+
+                const activateSlide = index => {
+                    const current = slides[activeIndex];
+                    if (current) {
+                        stopVideo(current);
+                        current.classList.remove('is-active');
+                    }
+
+                    activeIndex = (index + slides.length) % slides.length;
+                    const next = slides[activeIndex];
+                    next.classList.add('is-active');
+                    playVideo(next);
+                    scheduleNext();
+                };
+
+                if (activeIndex < 0) activeIndex = 0;
+                playVideo(slides[activeIndex]);
+                scheduleNext();
+
+                slideshowToggle.addEventListener('click', () => {
+                    paused = !paused;
+                    slideshowToggle.setAttribute('aria-pressed', String(paused));
+                    slideshowToggle.setAttribute('aria-label', paused ? 'Resume slideshow' : 'Pause slideshow');
+                    slideshowToggle.querySelector('span').textContent = paused ? 'Resume' : 'Pause';
+                    slideshowToggle.querySelector('i').className = paused ? 'fas fa-play' : 'fas fa-pause';
+
+                    if (paused) {
+                        window.clearTimeout(rotationTimer);
+                        stopVideo(slides[activeIndex]);
+                    } else {
+                        activateSlide(activeIndex + 1);
+                    }
                 });
-                
-                video3.addEventListener('ended', () => {
-                    if (currentVideoIndex === 3) switchToVideo1();
+
+                document.addEventListener('visibilitychange', () => {
+                    if (document.hidden) {
+                        window.clearTimeout(rotationTimer);
+                        stopVideo(slides[activeIndex]);
+                    } else if (!paused) {
+                        activateSlide(activeIndex + 1);
+                    }
                 });
             }
             
@@ -1467,36 +1313,6 @@
                 });
             });
             
-            // Event countdown functionality
-            const upcomingEvents = document.querySelectorAll('.event-date-enhanced');
-            upcomingEvents.forEach(eventDate => {
-                const monthEl = eventDate.querySelector('.month');
-                const dayEl = eventDate.querySelector('.day');
-                
-                // Only process if elements exist
-                if (monthEl && dayEl) {
-                    const month = monthEl.textContent;
-                    const day = parseInt(dayEl.textContent);
-                    
-                    // Add year based on current date
-                    const currentDate = new Date();
-                    const currentYear = currentDate.getFullYear();
-                    let eventYear = currentYear;
-                    
-                    // Create event date
-                    const eventDateObj = new Date(`${month} ${day}, ${eventYear}`);
-                    
-                    // If event date has passed, set to next year
-                    if (eventDateObj < currentDate) {
-                        eventYear = currentYear + 1;
-                    }
-                    
-                    // You could add countdown functionality here
-                    // For now, we'll just log the dates
-                    console.log(`Event on: ${month} ${day}, ${eventYear}`);
-                }
-            });
-
             // Track scroll position for mobile header hide/show
             let lastScrollTop = 0;
             let scrollTimeout;

@@ -15,6 +15,7 @@ const MIME_TYPES = {
     '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg',
     '.gif': 'image/gif',
+    '.mp4': 'video/mp4',
     '.svg': 'image/svg+xml',
     '.ico': 'image/x-icon',
     '.webmanifest': 'application/manifest+json',
@@ -46,6 +47,7 @@ const CACHE_CONTROL = {
     '.png': 'public, max-age=31536000, immutable',
     '.jpg': 'public, max-age=31536000, immutable',
     '.jpeg': 'public, max-age=31536000, immutable',
+    '.mp4': 'public, max-age=31536000, immutable',
     '.ico': 'public, max-age=31536000, immutable',
     '.svg': 'public, max-age=31536000, immutable',
     '.woff': 'public, max-age=31536000, immutable',
@@ -78,8 +80,14 @@ const server = http.createServer((req, res) => {
     
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
     
+    // Allow the events page to embed the third-party YouTube player.
+    const responseSecurityHeaders = { ...SECURITY_HEADERS };
+    if (pathname === '/events.html') {
+        delete responseSecurityHeaders['Cross-Origin-Embedder-Policy'];
+    }
+
     // Security headers
-    Object.entries(SECURITY_HEADERS).forEach(([key, value]) => {
+    Object.entries(responseSecurityHeaders).forEach(([key, value]) => {
         res.setHeader(key, value);
     });
     
