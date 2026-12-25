@@ -26,7 +26,7 @@
     <meta property="twitter:image" content="https://cccredemptionwpg.org/public/images/twitter-image.jpg">
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/main.css?v=20260725">
+    <link rel="stylesheet" href="css/main.css?v=20261224-4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1205,57 +1205,38 @@
             <source src="public/videos/ope2.mp4" type="video/mp4">
         </video>
         <div class="hero-content-enhanced floating">
-            <h2 class="hero-subtitle">Welcome to</h2>
+            <h2 class="hero-subtitle">Merry Christmas &amp; Welcome to</h2>
             <h1 class="hero-title">Celestial Church of Christ<br>Redemption Parish Winnipeg</h1>
         </div>
     </header>
 
-    <section class="movie-countdown" aria-labelledby="movie-countdown-title">
+    <section class="movie-countdown christmas-countdown" aria-labelledby="praise-countdown-title">
         <div class="container">
-            <p class="countdown-badge">Private Screening · Sunday, December 13, 2026</p>
-            <h2 id="movie-countdown-title">Agbára Nlá: The Return</h2>
+            <p class="countdown-badge">Thursday, December 31, 2026</p>
+            <h2 id="praise-countdown-title">Countdown to End of Year Praise</h2>
             <p class="countdown-theme">
-                <time datetime="2026-12-13T14:00:00-06:00">Screening begins at 2:00 PM CT</time>
+                <time datetime="2026-12-31T20:00:00-06:00">Praise begins at 8:00 PM CT</time>
                 at C.C.C. Redemption Parish, Winnipeg
             </p>
-            <div class="countdown-timer" id="movieCountdown" aria-label="Countdown to the movie screening" aria-live="off">
-                <div class="countdown-box"><span class="count" id="movie-cd-days">00</span><span class="label">Days</span></div>
-                <div class="countdown-box"><span class="count" id="movie-cd-hours">00</span><span class="label">Hours</span></div>
-                <div class="countdown-box"><span class="count" id="movie-cd-mins">00</span><span class="label">Minutes</span></div>
-                <div class="countdown-box"><span class="count" id="movie-cd-secs">00</span><span class="label">Seconds</span></div>
+            <div class="countdown-timer" id="praiseCountdown" aria-label="Countdown to End of Year Praise" aria-live="off">
+                <div class="countdown-box"><span class="count" id="praise-cd-days">00</span><span class="label">Days</span></div>
+                <div class="countdown-box"><span class="count" id="praise-cd-hours">00</span><span class="label">Hours</span></div>
+                <div class="countdown-box"><span class="count" id="praise-cd-mins">00</span><span class="label">Minutes</span></div>
+                <div class="countdown-box"><span class="count" id="praise-cd-secs">00</span><span class="label">Seconds</span></div>
             </div>
-            <p class="countdown-status" id="movieCountdownStatus" aria-live="polite">Time remaining until the screening</p>
-            <a href="/events/agbara-nla" class="btn-celestial">
-                <i class="fas fa-calendar-star"></i>
-                View Movie Day Details
-            </a>
+            <p class="countdown-status" id="praiseCountdownStatus" aria-live="polite">Time remaining until End of Year Praise</p>
         </div>
     </section>
 
-    <section class="events-section-enhanced">
+    <section class="events-section-enhanced seasonal-home-feature">
         <div class="container">
-            <h2 class="celestial-title">Movie Day at Redemption Parish</h2>
-            <p class="celestial-subtitle">
-                Join us for a private screening of Agbára Nlá: The Return.
-            </p>
-            <article class="home-movie-feature" id="movie-night">
-                <picture class="home-movie-artwork">
-                    <source media="(max-width: 640px)" srcset="public/images/events/agbara-nla-portrait.jpg">
-                    <img src="public/images/events/agbara-nla-wide.jpg" alt="Private screening of Agbára Nlá: The Return on December 13 at C.C.C. Redemption Parish" loading="lazy">
-                </picture>
-                <div class="home-movie-content">
-                    <span class="home-movie-eyebrow">Private Movie Screening</span>
-                    <h3>Agbára Nlá: The Return</h3>
-                    <p><i class="fas fa-calendar-alt" aria-hidden="true"></i> Sunday, December 13, 2026 · 2:00 PM CT</p>
-                    <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Church Auditorium, 787 Toronto St., Winnipeg, MB R3E 1Z6</p>
-                    <p class="movie-registration"><i class="fas fa-ticket-alt" aria-hidden="true"></i> Registration is required.</p>
-                    <div class="home-movie-actions">
-                        <a href="https://www.zeffy.com/en-CA/ticketing/agbara-nla-private-screening" class="btn-celestial" target="_blank" rel="noopener noreferrer">
-                            Register here
-                        </a>
-                    </div>
-                </div>
-            </article>
+            <div class="seasonal-home-callout">
+                <i class="fas fa-star seasonal-home-star" aria-hidden="true"></i>
+                <p class="seasonal-eyebrow">Celebrate the season with us</p>
+                <h2 class="celestial-title">A Season of Joy &amp; Thanksgiving</h2>
+                <p class="celestial-subtitle">Celebrate the birth of Christ and welcome the new year with our church family. Discover our Christmas and year-end gatherings on the events page.</p>
+                <a href="/events#december-events" class="btn-celestial"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Full End of Year Calendar</a>
+            </div>
         </div>
     </section>
 
@@ -1326,7 +1307,7 @@
     </footer>
 
     <!-- JavaScript -->
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261224"></script>
     
     <!-- Enhanced Scripts -->
     <script>
@@ -1501,14 +1482,14 @@
 
     <script>
         (function () {
-            const target = Date.parse('2026-12-13T14:00:00-06:00');
+            const target = Date.parse('2026-12-31T20:00:00-06:00');
             const fields = {
-                days: document.getElementById('movie-cd-days'),
-                hours: document.getElementById('movie-cd-hours'),
-                minutes: document.getElementById('movie-cd-mins'),
-                seconds: document.getElementById('movie-cd-secs')
+                days: document.getElementById('praise-cd-days'),
+                hours: document.getElementById('praise-cd-hours'),
+                minutes: document.getElementById('praise-cd-mins'),
+                seconds: document.getElementById('praise-cd-secs')
             };
-            const status = document.getElementById('movieCountdownStatus');
+            const status = document.getElementById('praiseCountdownStatus');
             if (Object.values(fields).some(field => !field) || !status) return;
 
             const pad = value => String(value).padStart(2, '0');
@@ -1519,7 +1500,7 @@
                 fields.minutes.textContent = pad(Math.floor(remaining % 3600000 / 60000));
                 fields.seconds.textContent = pad(Math.floor(remaining % 60000 / 1000));
                 if (remaining === 0) {
-                    status.textContent = 'The screening is starting now.';
+                    status.textContent = 'The countdown has ended. Thank you for joining us in praise!';
                     return false;
                 }
                 return true;

@@ -1,0 +1,507 @@
+body {
+    --christmas-green: #174b3c;
+    --christmas-red: #a3293d;
+    --christmas-gold: #e5bd65;
+    --sage-green: #28634c;
+    --sage-green-dark: #174b3c;
+    --deep-burgundy: #a3293d;
+    background-color: #fafcfa !important;
+}
+
+.navbar {
+    border-top: 5px solid #a3293d !important;
+    box-shadow: inset 0 2px 0 #e5bd65;
+}
+
+body .navbar .logo {
+    position: relative;
+}
+
+body .navbar .logo::before {
+    content: '';
+    position: absolute;
+    top: -6%;
+    left: 27%;
+    width: 42%;
+    height: 30%;
+    z-index: 1;
+    pointer-events: none;
+    transform: rotate(-10deg);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 65'%3E%3Cpath d='M12 49Q24 5 58 5Q82 4 88 32L75 35Q72 19 60 22L72 49Z' fill='%23a3293d'/%3E%3Cpath d='M20 43Q34 15 55 12' fill='none' stroke='%23d84a59' stroke-width='5' stroke-linecap='round'/%3E%3Crect x='8' y='44' width='69' height='15' rx='7' fill='%23fffaf0' stroke='%23d9ded8' stroke-width='2'/%3E%3Ccircle cx='87' cy='35' r='11' fill='%23fffaf0' stroke='%23d9ded8' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+body .navbar.scrolled {
+    background: #f5faf6 !important;
+    border-bottom: 1px solid #d9e5dc !important;
+}
+
+body .nav-links a.active {
+    color: #174b3c !important;
+    background: #e4eee7 !important;
+}
+
+body .celestial-title {
+    color: #174b3c !important;
+    background: none !important;
+    -webkit-text-fill-color: #174b3c;
+    letter-spacing: 0;
+}
+
+body footer {
+    background: #174b3c !important;
+    border-top: 4px solid #e5bd65;
+    color: #fff !important;
+}
+
+body footer p, body footer li, body footer a {
+    color: #eef5ef !important;
+}
+
+body footer h3, body footer i {
+    color: #e5bd65 !important;
+}
+
+.christmas-greeting {
+    padding: 1.5rem 1rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    border-bottom: 1px solid #658374;
+    font-family: 'Cinzel', serif;
+    font-size: 1.25rem;
+}
+
+.christmas-greeting i {
+    margin-right: 0.65rem;
+}
+
+body .christmas-countdown {
+    background: repeating-linear-gradient(135deg, transparent 0 26px, #ffffff04 26px 28px), #174b3c;
+    border-block: 4px solid #e5bd65;
+}
+
+body .countdown-box {
+    border-radius: 8px;
+}
+
+body .countdown-box .count {
+    color: #a3293d;
+}
+
+.december-calendar {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    scroll-margin-top: 190px;
+}
+
+#december-events-title {
+    display: block;
+    width: 100%;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.seasonal-eyebrow {
+    color: #a3293d;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+}
+
+.december-schedule {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 2rem auto 0;
+    max-width: 1000px;
+}
+
+.december-day ul {
+    padding: 0;
+    list-style: none;
+    margin: 0.85rem 0 0;
+}
+
+.december-day {
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid #d9e5dc;
+    border-left: 4px solid #174b3c;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #fffef5, #fff);
+    color: #263e32;
+}
+
+.december-event-icon {
+    color: #a3293d;
+    font-size: 1rem;
+}
+
+.december-day h3 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: #174b3c;
+    margin: 0;
+}
+
+.december-day h3 time {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: baseline;
+}
+
+.december-day h3 strong {
+    font-size: 1.4rem;
+    line-height: 1.2;
+    color: #a3293d;
+}
+
+.december-day li {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: center;
+    padding-bottom: 0.5rem;
+}
+
+.december-day li:last-child {
+    padding-bottom: 0;
+}
+
+.december-day li strong {
+    font-size: 1rem;
+}
+
+.december-day li span {
+    white-space: nowrap;
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    background: #28634c;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.december-day--praise {
+    border-left: 4px solid #a3293d;
+    background: #eaf2ec;
+    scroll-margin-top: 190px;
+}
+
+.seasonal-home-callout {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    text-align: center;
+    border: 1px solid #e5bd6580;
+    border-radius: 20px;
+    background: radial-gradient(ellipse at top, #e5bd6533, transparent 70%), #fffef5;
+    box-shadow: 0 12px 35px #174b3c0d;
+}
+
+.seasonal-home-star {
+    color: #b78520;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+body .seasonal-home-feature .btn-celestial {
+    background: #174b3c;
+    color: #fff;
+}
+
+body .events-hero {
+    background: radial-gradient(ellipse at top right, #e5bd6533, transparent 55%), linear-gradient(135deg, #174b3c, #0b2d24);
+    min-height: 65vh;
+}
+
+.seasonal-hero-description {
+    color: #eef5ef;
+    font-size: 1.15rem;
+    max-width: 620px;
+    margin: 1.5rem 0;
+}
+
+body .events-hero .btn-celestial {
+    background: #e5bd65;
+    color: #0b2d24;
+}
+
+body .events-hero-content {
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+    border: 0;
+    border-radius: 0;
+    max-width: 850px;
+}
+
+body .events-hero-content .hero-title {
+    font-size: 3.25rem;
+    letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+    .december-schedule {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+    .december-calendar {
+        padding-inline: 1.25rem;
+    }
+    body .events-hero {
+        min-height: 540px;
+        padding: 200px 1.5rem 2rem;
+    }
+    body .events-hero-content {
+        max-width: 100%;
+    }
+    body .events-hero-content .hero-title {
+        font-size: 2.25rem;
+    }
+    .december-day {
+        padding: 0.85rem;
+    }
+    .seasonal-home-callout {
+        padding: 2rem 1.25rem;
+    }
+    body .christmas-countdown .countdown-timer {
+        gap: 0.5rem;
+    }
+    body .christmas-countdown .countdown-box {
+        min-width: 0;
+        flex: 0 1 65px;
+        padding: 0.85rem 0.4rem;
+    }
+    body .christmas-countdown .countdown-box .label {
+        font-size: 0.65rem;
+        letter-spacing: 0;
+    }
+}
+
+.festive-events .events-hero {
+    isolation: isolate;
+    border-bottom: 4px solid #e5bd65;
+}
+
+.festive-events .events-hero-content {
+    animation: none !important;
+}
+
+.festive-snow, .festive-lights, .festive-ornaments {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.festive-snow {
+    inset: 0;
+    overflow: hidden;
+}
+
+.festive-snow::before, .festive-snow::after {
+    content: '';
+    position: absolute;
+    inset: -100% -20%;
+    background-image: radial-gradient(circle, #fff9 1.5px, transparent 2px), radial-gradient(circle, #e5bd6566 2px, transparent 3px);
+    background-size: 110px 130px, 190px 210px;
+    background-position: 0 0, 70px 90px;
+    animation: festive-snowfall 24s linear infinite;
+}
+
+.festive-snow::after {
+    opacity: 0.45;
+    background-size: 170px 180px, 260px 290px;
+    animation-duration: 34s;
+    animation-delay: -12s;
+}
+
+.festive-lights {
+    top: 190px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    border-top: 2px solid #648675;
+    padding-top: 8px;
+}
+
+.festive-lights span {
+    width: 13px;
+    height: 22px;
+    border-radius: 40% 40% 50% 50%;
+    background: #e5bd65;
+    color: #e5bd65;
+    box-shadow: 0 0 18px currentColor;
+    animation: festive-glow 4s ease-in-out infinite alternate;
+}
+
+.festive-lights span:nth-child(3n + 2) {
+    background: #ef8994;
+    color: #ef8994;
+    animation-delay: -1.5s;
+}
+
+.festive-lights span:nth-child(3n) {
+    background: #b0dcc3;
+    color: #b0dcc3;
+    animation-delay: -3s;
+}
+
+.festive-ornaments {
+    top: 200px;
+    right: 7%;
+    display: flex;
+    gap: 28px;
+}
+
+.festive-ornaments span {
+    display: block;
+    position: relative;
+    width: 72px;
+    height: 160px;
+    transform-origin: top center;
+    animation: festive-sway 6s ease-in-out infinite alternate;
+}
+
+.festive-ornaments span::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: 1px;
+    height: calc(100% - 65px);
+    background: #e5bd65;
+}
+
+.festive-ornaments span::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #fff8, transparent 35%), repeating-linear-gradient(45deg, transparent 0 12px, #e5bd6566 12px 15px), #a3293d;
+    box-shadow: inset -10px -12px 18px #0004, 0 8px 25px #0003;
+    border-top: 6px solid #e5bd65;
+}
+
+.festive-ornaments span:nth-child(2) {
+    height: 220px;
+    animation-delay: -2s;
+}
+
+.festive-ornaments span:nth-child(2)::after {
+    background-color: #e5bd65;
+}
+
+.festive-ornaments span:nth-child(3) {
+    height: 130px;
+    animation-delay: -4s;
+}
+
+.festive-ornaments span:nth-child(3)::after {
+    background-color: #28634c;
+}
+
+.festive-events .december-calendar {
+    background: radial-gradient(ellipse at top, #e5bd651f, transparent 65%);
+}
+
+.festive-events .december-day {
+    box-shadow: 0 8px 24px #174b3c0d;
+    animation: festive-card-arrival 0.7s ease-out backwards, festive-card-drift 7s ease-in-out 0.7s infinite;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.festive-events .december-day:nth-child(2n) {
+    border-left-color: #a3293d;
+    animation-delay: 0.15s, 1.15s;
+    animation-duration: 0.7s, 8s;
+}
+
+.festive-events .december-day:nth-child(3n) {
+    animation-duration: 0.7s, 9s;
+    animation-direction: normal, reverse;
+}
+
+.festive-events .december-day--praise {
+    border-left-color: #e5bd65;
+    background: radial-gradient(ellipse at top right, #e5bd6533, transparent 70%), #174b3c;
+    color: #fff;
+}
+
+.festive-events .december-day--praise h3,
+.festive-events .december-day--praise h3 strong,
+.festive-events .december-day--praise .december-event-icon {
+    color: #e5bd65;
+}
+
+.festive-events .december-day--praise li span {
+    background: #e5bd65;
+    color: #174b3c;
+}
+
+@media (hover: hover) {
+    .festive-events .december-day:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 28px #174b3c1a;
+    }
+}
+
+@keyframes festive-snowfall {
+    from { transform: translate3d(0, -130px, 0); }
+    to { transform: translate3d(70px, 290px, 0); }
+}
+
+@keyframes festive-glow {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+}
+
+@keyframes festive-sway {
+    from { transform: rotate(-6deg); }
+    to { transform: rotate(6deg); }
+}
+
+@keyframes festive-card-arrival {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes festive-card-drift {
+    0%, 100% { translate: 0 0; rotate: -0.25deg; }
+    25% { translate: 4px -8px; rotate: 0.3deg; }
+    50% { translate: -3px -3px; rotate: -0.2deg; }
+    75% { translate: -4px -10px; rotate: 0.2deg; }
+}
+
+@media (max-width: 1380px) {
+    .festive-lights { top: 130px; }
+    .festive-ornaments { top: 140px; }
+}
+
+@media (max-width: 1000px) {
+    .festive-ornaments {
+        right: 3%;
+        opacity: 0.3;
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .festive-events *, .festive-events *::before, .festive-events *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .festive-events .december-day:hover {
+        transform: none;
+    }
+    body .floating, body .hero-content-enhanced, body .events-hero-content {
+        animation: none !important;
+    }
+}

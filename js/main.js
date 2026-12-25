@@ -1,6 +1,14 @@
 // Enhanced JavaScript for CCC Redemption Parish
 document.addEventListener('DOMContentLoaded', function() {
     console.log('🚀 CCC Redemption Parish - Enhanced Website Loaded');
+
+    const footerContainer = document.querySelector('footer .container');
+    if (footerContainer) {
+        const greeting = document.createElement('p');
+        greeting.className = 'christmas-greeting';
+        greeting.innerHTML = '<i class="fas fa-star" aria-hidden="true"></i>Merry Christmas &amp; a Blessed New Year';
+        footerContainer.prepend(greeting);
+    }
     
     // ===== NAVIGATION ENHANCEMENTS =====
     const navbar = document.querySelector('.navbar');
